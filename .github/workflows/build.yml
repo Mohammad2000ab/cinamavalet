@@ -1,4 +1,4 @@
-name: Build APK
+name: Build CineVault APK
 
 on:
   push:
@@ -13,30 +13,31 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup Java (Version 17)
+      - name: Setup Java (JDK 17)
         uses: actions/setup-java@v4
         with:
-          distribution: 'zulu'
+          distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Flutter
+      - name: Setup Flutter (Stable)
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
           cache: true
 
-      # این مرحله پوشه Android را با تنظیمات صحیح بازسازی می‌کند
-      - name: Recreate Android Platform Files
+      # 核心修复：在云端生成缺失的 android 文件夹
+      - name: Generate Android Platform Files
         run: flutter create . --platforms=android
 
       - name: Get Dependencies
         run: flutter pub get
 
+      # 加上 --no-shrink 防止 R8 代码压缩导致第三方库报错
       - name: Build Release APK
-        run: flutter build apk --release --no-tree-shake-icons
+        run: flutter build apk --release --no-shrink
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CineVault-Release-APK
+          name: CineVault-APK
           path: build/app/outputs/flutter-apk/app-release.apk
