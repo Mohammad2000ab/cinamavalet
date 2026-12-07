@@ -3,7 +3,7 @@ name: Build APK
 on:
   push:
     branches: [ "main" ]
-  workflow_dispatch: # این خط اجازه می‌دهد دستی هم اجرا کنید
+  workflow_dispatch:
 
 jobs:
   build:
@@ -24,6 +24,10 @@ jobs:
         with:
           channel: 'stable'
           cache: true
+
+    
+      - name: Regenerate Android project files
+        run: flutter create . --platforms=android
 
       - name: Install Dependencies
         run: flutter pub get
