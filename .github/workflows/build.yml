@@ -13,7 +13,7 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup Java
+      - name: Setup Java (Version 17)
         uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
@@ -25,18 +25,18 @@ jobs:
           channel: 'stable'
           cache: true
 
-    
-      - name: Regenerate Android project files
+      # این مرحله پوشه Android را با تنظیمات صحیح بازسازی می‌کند
+      - name: Recreate Android Platform Files
         run: flutter create . --platforms=android
 
-      - name: Install Dependencies
+      - name: Get Dependencies
         run: flutter pub get
 
-      - name: Build APK (Release)
+      - name: Build Release APK
         run: flutter build apk --release --no-tree-shake-icons
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CineVault-APK
+          name: CineVault-Release-APK
           path: build/app/outputs/flutter-apk/app-release.apk
