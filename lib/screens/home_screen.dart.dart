@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -14,34 +13,14 @@ class HomeScreen extends StatelessWidget {
           children: [
             const Icon(Icons.play_circle_fill, color: Color(0xFF7B3FF2), size: 32),
             const SizedBox(width: 8),
-            Text('CineVault', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22)),
+            const Text('CineVault', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22)),
           ],
         ),
         actions: [
           IconButton(icon: const Icon(Icons.search), onPressed: () {}),
-          IconButton(
-            icon: const Icon(Icons.notifications_none),
-            onPressed: () {},
-          ),
+          IconButton(icon: const Icon(Icons.notifications_none), onPressed: () {}),
           const SizedBox(width: 8),
         ],
-      ),
-      drawer: Drawer(
-        backgroundColor: const Color(0xFF14151C),
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: [
-            const DrawerHeader(
-              decoration: BoxDecoration(color: Color(0xFF14151C)),
-              child: Text('منوی اصلی', style: TextStyle(color: Colors.white)),
-            ),
-            ListTile(leading: const Icon(Icons.home, color: Color(0xFF7B3FF2)), title: const Text('خانه'), onTap: () {}),
-            ListTile(leading: const Icon(Icons.tv), title: const Text('سریال‌های من'), onTap: () {}),
-            ListTile(leading: const Icon(Icons.bookmark_border), title: const Text('لیست تماشا'), onTap: () {}),
-            ListTile(leading: const Icon(Icons.calendar_today), title: const Text('تقویم'), onTap: () {}),
-            ListTile(leading: const Icon(Icons.explore), title: const Text('کشف'), onTap: () {}),
-          ],
-        ),
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -49,41 +28,36 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // هدر خوش‌آمدگویی
               Row(
                 children: [
                   const CircleAvatar(
                     radius: 30,
-                    backgroundImage: NetworkImage('https://i.pravatar.cc/150?img=11'), // عکس نمونه
+                    backgroundImage: NetworkImage('https://i.pravatar.cc/150?img=11'),
                   ),
                   const SizedBox(width: 16),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text('Welcome back,', style: TextStyle(color: Colors.grey)),
+                    children: const [
+                      Text('Welcome back,', style: TextStyle(color: Colors.grey)),
                       Text('Mohammad 👋', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
                     ],
                   )
                 ],
               ),
               const SizedBox(height: 24),
-
-              // کارت‌های آمار
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   _buildStatCard(Icons.tv, 'Watching', '3'),
-                  _buildStatCard(Icons.bookmark_border, 'In Watchlist', '12'),
+                  _buildStatCard(Icons.bookmark_border, 'Watchlist', '12'),
                   _buildStatCard(Icons.check_circle_outline, 'Completed', '48'),
                 ],
               ),
               const SizedBox(height: 24),
-
-              // بخش Continue Watching
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text('Continue Watching', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                children: const [
+                  Text('Continue Watching', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                   Text('See All', style: TextStyle(color: Color(0xFF7B3FF2))),
                 ],
               ),
@@ -95,7 +69,7 @@ class HomeScreen extends StatelessWidget {
                   itemCount: 3,
                   itemBuilder: (context, index) {
                     return _buildMovieCard(
-                      'https://image.tmdb.org/t/p/w500/u3bZgnGQ9T01sWNhyveQz0wH0Hl.jpg', // The Last of Us
+                      'https://image.tmdb.org/t/p/w500/u3bZgnGQ9T01sWNhyveQz0wH0Hl.jpg',
                       'The Last of Us',
                       'S1E7 • 42 min',
                       '72%',
@@ -103,19 +77,6 @@ class HomeScreen extends StatelessWidget {
                   },
                 ),
               ),
-              const SizedBox(height: 24),
-
-              // بخش Upcoming Episodes
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text('Upcoming Episodes', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                  Text('See All', style: TextStyle(color: Color(0xFF7B3FF2))),
-                ],
-              ),
-              const SizedBox(height: 12),
-              _buildUpcomingEpisode('The Boys', 'S4E5', 'in 2 days', 'https://image.tmdb.org/t/p/w500/2zmTngn1tYC1AvfnrFLhxeD82hz.jpg'),
-              _buildUpcomingEpisode('House of the Dragon', 'S2E1', 'in 5 days', 'https://image.tmdb.org/t/p/w500/t9XkeE7HzOsdQcDDDapDYh8Rrmt.jpg'),
             ],
           ),
         ),
@@ -127,10 +88,7 @@ class HomeScreen extends StatelessWidget {
     return Container(
       width: 110,
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: const Color(0xFF1F2028),
-        borderRadius: BorderRadius.circular(16),
-      ),
+      decoration: BoxDecoration(color: const Color(0xFF1F2028), borderRadius: BorderRadius.circular(16)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -157,24 +115,14 @@ class HomeScreen extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          Positioned(
-            top: 8, right: 8,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(8)),
-              child: Text(subtitle, style: const TextStyle(fontSize: 10)),
-            ),
-          ),
-          const Center(
-            child: Icon(Icons.play_circle_fill, color: Colors.white, size: 50),
-          ),
+          const Center(child: Icon(Icons.play_circle_fill, color: Colors.white, size: 50)),
           Positioned(
             bottom: 0, left: 0, right: 0,
             child: Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.vertical(bottom: Radius.circular(16)),
-                gradient: LinearGradient(
+                gradient: const LinearGradient(
                   colors: [Colors.black87, Colors.transparent],
                   begin: Alignment.bottomCenter,
                   end: Alignment.topCenter,
@@ -194,36 +142,6 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildUpcomingEpisode(String title, String episode, String time, String imageUrl) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: const Color(0xFF1F2028),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: Image.network(imageUrl, width: 50, height: 70, fit: BoxFit.cover),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-                Text(episode, style: const TextStyle(color: Colors.grey, fontSize: 12)),
-              ],
-            ),
-          ),
-          Text(time, style: const TextStyle(color: Color(0xFF7B3FF2), fontWeight: FontWeight.bold)),
         ],
       ),
     );
