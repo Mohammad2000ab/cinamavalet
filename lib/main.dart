@@ -16,8 +16,8 @@ class CineVaultApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF0B0C10), // رنگ پس‌زمینه تیره
-        primaryColor: const Color(0xFF7B3FF2), // رنگ بنفش
+        scaffoldBackgroundColor: const Color(0xFF0B0C10),
+        primaryColor: const Color(0xFF7B3FF2),
         textTheme: GoogleFonts.poppinsTextTheme(Theme.of(context).textTheme).apply(
           bodyColor: Colors.white,
           displayColor: Colors.white,
